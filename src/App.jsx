@@ -25,15 +25,16 @@ export default function App() {
     setScreen('preview');
   }, []);
 
-  const handleStartDownload = useCallback(async (formatId, isAudio, info, sourceUrl) => {
+  const handleStartDownload = useCallback(async (formatId, isAudio, info, sourceUrl, height) => {
     try {
       const res = await fetch(`${API_URL}/start-download`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          url: sourceUrl, 
-          format_id: formatId, 
-          is_audio: isAudio 
+        body: JSON.stringify({
+          url: sourceUrl,
+          format_id: formatId,
+          is_audio: isAudio,
+          height: height || null,
         }),
       });
 

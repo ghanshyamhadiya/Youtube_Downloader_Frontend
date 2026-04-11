@@ -28,7 +28,8 @@ const PreviewScreen = ({ videoInfo, url, onStartDownload }) => {
     setStarting(true);
     try {
       const formatId = tab === 'video' ? selectedFormat : null;
-      await onStartDownload(formatId, tab === 'audio', videoInfo, url);
+      const selectedFmt = tab === 'video' ? allVideo.find(f => f.format_id === selectedFormat) : null;
+      await onStartDownload(formatId, tab === 'audio', videoInfo, url, selectedFmt?.height);
     } finally {
       setStarting(false);
     }
